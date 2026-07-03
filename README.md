@@ -7,11 +7,6 @@
 
 A web app that computes 6 standard naval-architecture parameters (block coefficient, displacement, Froude number, Reynolds number, wetted-surface area, midship section coefficient) from user-supplied ship dimensions.
 
-🌐 **Live demo**: https://hullcalc.vercel.app *(update after deploy)*
-🎥 **Demo video**: paste your Loom link here
-
-## Screenshots
-_Add a screenshot of the app (`docs/screenshot.png`) and reference it here after your first deploy._
 
 ## Stack
 | Layer | Tech |
@@ -22,12 +17,6 @@ _Add a screenshot of the app (`docs/screenshot.png`) and reference it here after
 | Quality | ruff · TypeScript strict mode |
 | Ops | Docker (multi-stage) · docker-compose · GitHub Actions CI |
 | Hosting | Vercel (frontend) · Render (backend) · both free tier |
-
-## Why this project (CV angle)
-- **Full-stack**: proves API and UI both work.
-- **Domain**: naval architecture → aligned with the degree, memorable to recruiters.
-- **Rigour**: 46 tests, 94 %/83 % coverage, CI, containers.
-- **Ships live**: recruiter clicks a link → sees a working app.
 
 ## Quick start
 
@@ -56,24 +45,14 @@ docker compose up --build
 
 ## Running the tests
 ```powershell
-# Backend: 37 tests, 94 % coverage
+# Backend:
 cd backend
 pytest
 
-# Frontend: 9 tests, 83 % overall coverage (100 % on interactive components)
+# Frontend: 
 cd frontend
 npm test
 ```
-
-## Deploy your own copy
-Two supported paths — pick whichever suits you. Full step-by-step in [`docs/03_deployment_guide.md`](./docs/03_deployment_guide.md).
-
-| Path | Frontend host | Backend host | Requires Student Pack? |
-|---|---|---|---|
-| **Recommended** | Vercel (free) | Render (free) | ❌ No |
-| Alternative | GitHub Pages (free) | Render (free) | ❌ No |
-
-The backend CORS is pre-configured to accept both `*.vercel.app` and `*.github.io` — so whichever frontend host you pick works out of the box.
 
 ## Repo layout
 
@@ -107,16 +86,7 @@ HullCalc/
 └── README.md                       This file
 ```
 
-## Roadmap (once merged)
-- [ ] Add support for imperial units alongside SI.
-- [ ] Save-and-share calculation links via URL params.
-- [ ] PDF export of a full ship-parameter report.
-- [ ] Historical comparison against real-ship databases.
-
 ## License
 MIT — see `LICENSE`.
 
-## Author
-[Your Name] — 2nd-year Naval Architecture and Ocean Engineering student.
-[GitHub](https://github.com/YOUR-USERNAME) · [LinkedIn](https://linkedin.com/in/YOUR-HANDLE)
 
