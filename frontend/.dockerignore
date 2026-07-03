@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.eslintcache
+.env
+.env.local
+.env.*.local
+.git/
+.github/
+tests/
+README.md
+Dockerfile
+.dockerignore
+.gitignore

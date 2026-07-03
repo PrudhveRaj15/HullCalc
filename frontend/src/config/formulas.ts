@@ -1,0 +1,102 @@
+import type { FormulaConfig } from '../types';
+
+export const FORMULAS: FormulaConfig[] = [
+  {
+    id: 'block-coefficient',
+    title: 'Block Coefficient',
+    shortName: 'Cb',
+    endpoint: '/api/v1/block-coefficient',
+    description: 'Ratio of displaced volume to the bounding box of the underwater hull.',
+    formula: 'Cb = ∇ / (L × B × T)',
+    fields: [
+      { name: 'volume', label: 'Displaced volume (∇)', unit: 'm³', defaultValue: 12480, step: 1 },
+      { name: 'length', label: 'Length between perpendiculars (L)', unit: 'm', defaultValue: 120, step: 0.1 },
+      { name: 'beam', label: 'Beam (B)', unit: 'm', defaultValue: 20, step: 0.1 },
+      { name: 'draught', label: 'Draught (T)', unit: 'm', defaultValue: 8, step: 0.1 },
+    ],
+  },
+  {
+    id: 'displacement',
+    title: 'Displacement',
+    shortName: 'Δ',
+    endpoint: '/api/v1/displacement',
+    description: 'Mass of water displaced by the ship (tonnes) — equals the ship\u2019s mass by Archimedes.',
+    formula: 'Δ = ρ × ∇ / 1000',
+    fields: [
+      { name: 'volume', label: 'Displaced volume (∇)', unit: 'm³', defaultValue: 10000, step: 1 },
+      {
+        name: 'water_density',
+        label: 'Water density (ρ)',
+        unit: 'kg/m³',
+        defaultValue: 1025,
+        step: 1,
+        hint: '1025 for sea water, 1000 for fresh water',
+      },
+    ],
+  },
+  {
+    id: 'froude-number',
+    title: 'Froude Number',
+    shortName: 'Fn',
+    endpoint: '/api/v1/froude-number',
+    description: 'Dimensionless speed measure controlling wave-making resistance.',
+    formula: 'Fn = V / √(g × L)',
+    fields: [
+      {
+        name: 'velocity',
+        label: 'Velocity (V)',
+        unit: 'm/s',
+        defaultValue: 12.86,
+        step: 0.01,
+        hint: '1 knot = 0.5144 m/s',
+      },
+      { name: 'length', label: 'Length (L)', unit: 'm', defaultValue: 200, step: 0.1 },
+    ],
+  },
+  {
+    id: 'reynolds-number',
+    title: 'Reynolds Number',
+    shortName: 'Re',
+    endpoint: '/api/v1/reynolds-number',
+    description: 'Viscous flow regime; typically ~10⁸ for full-scale ships.',
+    formula: 'Re = V × L / ν',
+    fields: [
+      { name: 'velocity', label: 'Velocity (V)', unit: 'm/s', defaultValue: 10, step: 0.01 },
+      { name: 'length', label: 'Length (L)', unit: 'm', defaultValue: 100, step: 0.1 },
+      {
+        name: 'kinematic_viscosity',
+        label: 'Kinematic viscosity (ν)',
+        unit: 'm²/s',
+        defaultValue: 0.00000119,
+        step: 0.00000001,
+        hint: 'Sea water @ 15 °C ≈ 1.19 × 10⁻⁶',
+      },
+    ],
+  },
+  {
+    id: 'wetted-surface-area',
+    title: 'Wetted Surface Area',
+    shortName: 'S',
+    endpoint: '/api/v1/wetted-surface-area',
+    description: 'Hull area below the waterline (Mumford\u2019s approximation).',
+    formula: 'S ≈ 1.7 × L × T + ∇ / T',
+    fields: [
+      { name: 'length', label: 'Length (L)', unit: 'm', defaultValue: 200, step: 0.1 },
+      { name: 'draught', label: 'Draught (T)', unit: 'm', defaultValue: 10, step: 0.1 },
+      { name: 'volume', label: 'Displaced volume (∇)', unit: 'm³', defaultValue: 30000, step: 1 },
+    ],
+  },
+  {
+    id: 'midship-coefficient',
+    title: 'Midship Section Coefficient',
+    shortName: 'Cm',
+    endpoint: '/api/v1/midship-coefficient',
+    description: 'Fullness of the midship cross-section below the waterline.',
+    formula: 'Cm = Am / (B × T)',
+    fields: [
+      { name: 'midship_area', label: 'Midship section area (Am)', unit: 'm²', defaultValue: 155, step: 0.1 },
+      { name: 'beam', label: 'Beam (B)', unit: 'm', defaultValue: 20, step: 0.1 },
+      { name: 'draught', label: 'Draught (T)', unit: 'm', defaultValue: 8, step: 0.1 },
+    ],
+  },
+];
